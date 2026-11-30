@@ -4,6 +4,12 @@ $bg-color-card: #ffffff;
 $text-color: #333333;
 $primary-color-light: #c1ebb7;
 $primary-color-dark: #1b3814;
+$color-success-bg: #d1fae5;
+$color-success-text: #065f46;
+$color-success-border: #a7f3d0;
+$color-error-bg: #fee2e2;
+$color-error-text: #991b1b;
+$color-error-border: #fca5a5;
 
 // * ==================== SIZES ==================== */
 $phone-width: 600px;
@@ -14,3 +20,4 @@ $footer-height: min(5vh, 100px);
 // * ==================== FONTS ==================== */
 $main-font-family: "IBM Plex Sans Condensed", sans-serif;
 $title-font-family: "Lilita One", cursive;
+

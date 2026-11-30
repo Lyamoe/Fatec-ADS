@@ -72,7 +72,7 @@ $metaDescription = "GeloGest é a plataforma completa para controle de estoque, 
                         <span class="options__desc">Adicionar, editar e remover usuários</span>
                     </a>
                 <?php else: ?>
-                    <a class="options__button options__button--disabled" href="pages/novo-estoque.php">
+                    <a class="options__button" href="pages/novo-estoque.php">
                         <span>Novo estoque</span>
                         <span class="options__desc">Chegada de produtos ao estoque</span>
                     </a>

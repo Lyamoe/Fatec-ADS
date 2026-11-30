@@ -4,15 +4,6 @@
 // ==========================================
 // Variables & Design Tokens
 // ==========================================
-
-$color-success-bg: #d1fae5;
-$color-success-text: #065f46;
-$color-success-border: #a7f3d0;
-
-$color-error-bg: #fee2e2;
-$color-error-text: #991b1b;
-$color-error-border: #fca5a5;
-
 $radius-sm: 6px;
 $radius-md: 10px;
 $shadow-card:
@@ -30,15 +21,15 @@ $shadow-card:
 	border: 1px solid transparent;
 
 	&--success {
-		background-color: $color-success-bg;
-		color: $color-success-text;
-		border-color: $color-success-border;
+		background-color: v.$color-success-bg;
+		color: v.$color-success-text;
+		border-color: v.$color-success-border;
 	}
 
 	&--error {
-		background-color: $color-error-bg;
-		color: $color-error-text;
-		border-color: $color-error-border;
+		background-color: v.$color-error-bg;
+		color: v.$color-error-text;
+		border-color: v.$color-error-border;
 	}
 }
 

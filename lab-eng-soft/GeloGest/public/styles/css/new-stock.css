@@ -1,0 +1,400 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+.body {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  background-color: #ecf0ec;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.body > * {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+
+.header {
+  background-color: #1b3814;
+  color: #c1ebb7;
+  display: flex;
+  justify-content: space-between;
+  height: 50px;
+  align-items: center;
+}
+.header__title {
+  font-size: 1.5rem;
+  margin-left: 1rem;
+}
+.header__link {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #c1ebb7;
+}
+.header__link:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  height: 30vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  background: #2a7b9b;
+  background: linear-gradient(90deg, rgb(149, 196, 214) 0%, rgb(150, 228, 182) 50%, rgb(252, 246, 194) 100%);
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+.footer {
+  background-color: #1b3814;
+  color: #c1ebb7;
+  height: min(5vh, 100px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Lilita One", cursive;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+p,
+label,
+legend,
+span,
+a,
+input,
+select {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-size: 1rem;
+}
+
+button {
+  font-size: 1.2rem;
+  color: #1b3814;
+  border: 1px solid #1b3814;
+  background-color: #c1ebb7;
+  padding: 0.5rem 1.5rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+button:hover {
+  background-color: #1b3814;
+  color: #c1ebb7;
+}
+
+input {
+  padding: 0.5rem;
+  margin-bottom: 0;
+  border: 1px solid #1b3814;
+  border-radius: 4px;
+}
+
+.searchable-select {
+  position: relative;
+  width: 100%;
+}
+.searchable-select__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: none;
+}
+.searchable-select__dropdown.is-open {
+  display: block;
+}
+.searchable-select__option {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #222;
+}
+.searchable-select__option:hover, .searchable-select__option.is-active {
+  background-color: #f0f4ff;
+}
+.searchable-select__option--create {
+  font-weight: 700;
+  color: #0b6efd;
+  border-top: 1px solid #eee;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+input[readonly] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.staging-section {
+  margin-top: 2rem;
+}
+
+.staging-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+.staging-table th, .staging-table td {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+.staging-table .badge-new {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0369a1;
+  margin-left: 4px;
+}
+
+.feedback-msg {
+  margin: 1rem 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.feedback-msg--error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.feedback-msg--success {
+  background: #dcfce7;
+  color: #166534;
+}
