@@ -21,3 +21,9 @@ $footer-height: min(5vh, 100px);
 $main-font-family: "IBM Plex Sans Condensed", sans-serif;
 $title-font-family: "Lilita One", cursive;
 
+@mixin center-flex-col {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}

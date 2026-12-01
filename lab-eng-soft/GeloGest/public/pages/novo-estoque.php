@@ -29,7 +29,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['company_id'])) {
 }
 
 $companyId = (int) $_SESSION['company_id'];
-$userId    = (int) $_SESSION['user_id'];
+$userId = (int) $_SESSION['user_id'];
 
 $conn->set_charset('utf8mb4');
 
@@ -38,7 +38,7 @@ $conn->set_charset('utf8mb4');
 // =========================================================================
 if ($isPostRequest) {
     $payload = json_decode(file_get_contents('php://input'), true);
-    $items   = $payload['items'] ?? null;
+    $items = $payload['items'] ?? null;
 
     if (!is_array($items) || count($items) === 0) {
         sendJsonResponse(['success' => false, 'message' => 'Nenhum item enviado para salvar.'], 400);
@@ -48,13 +48,13 @@ if ($isPostRequest) {
 
     try {
         // Prepared statements
-        $stmtFindFlavorById   = $conn->prepare("SELECT id FROM flavors WHERE id = ? AND company_id = ?");
+        $stmtFindFlavorById = $conn->prepare("SELECT id FROM flavors WHERE id = ? AND company_id = ?");
         $stmtFindFlavorByName = $conn->prepare("SELECT id FROM flavors WHERE company_id = ? AND LOWER(TRIM(flavor_name)) = LOWER(TRIM(?)) LIMIT 1");
-        $stmtInsertFlavor     = $conn->prepare("INSERT INTO flavors (company_id, flavor_name) VALUES (?, ?)");
+        $stmtInsertFlavor = $conn->prepare("INSERT INTO flavors (company_id, flavor_name) VALUES (?, ?)");
 
-        $stmtFindContainerById   = $conn->prepare("SELECT id, tare_weight_grams FROM containers WHERE id = ? AND company_id = ?");
+        $stmtFindContainerById = $conn->prepare("SELECT id, tare_weight_grams FROM containers WHERE id = ? AND company_id = ?");
         $stmtFindContainerByName = $conn->prepare("SELECT id, tare_weight_grams FROM containers WHERE company_id = ? AND LOWER(TRIM(container_name)) = LOWER(TRIM(?)) LIMIT 1");
-        $stmtInsertContainer     = $conn->prepare("INSERT INTO containers (company_id, container_name, container_code, tare_weight_grams) VALUES (?, ?, ?, ?)");
+        $stmtInsertContainer = $conn->prepare("INSERT INTO containers (company_id, container_name, container_code, tare_weight_grams) VALUES (?, ?, ?, ?)");
 
         $stmtInsertStock = $conn->prepare("
             INSERT INTO stock_items (
@@ -71,15 +71,15 @@ if ($isPostRequest) {
         ");
 
         foreach ($items as $index => $item) {
-            $rowNum        = $index + 1;
-            $flavorId      = !empty($item['flavor_id']) ? (int) $item['flavor_id'] : null;
-            $flavorName    = trim((string) ($item['flavor_name'] ?? ''));
-            $containerId   = !empty($item['container_id']) ? (int) $item['container_id'] : null;
+            $rowNum = $index + 1;
+            $flavorId = !empty($item['flavor_id']) ? (int) $item['flavor_id'] : null;
+            $flavorName = trim((string) ($item['flavor_name'] ?? ''));
+            $containerId = !empty($item['container_id']) ? (int) $item['container_id'] : null;
             $containerName = trim((string) ($item['container_name'] ?? ''));
             $containerCode = trim((string) ($item['container_code'] ?? ''));
-            $tareWeight    = (int) ($item['tare_weight_grams'] ?? 0);
-            $grossWeight   = (int) ($item['gross_weight_grams'] ?? 0);
-            $arrivalDate   = trim((string) ($item['arrival_date'] ?? ''));
+            $tareWeight = (int) ($item['tare_weight_grams'] ?? 0);
+            $grossWeight = (int) ($item['gross_weight_grams'] ?? 0);
+            $arrivalDate = trim((string) ($item['arrival_date'] ?? ''));
 
             // Validate arrival date
             $dtArrival = DateTime::createFromFormat('Y-m-d', $arrivalDate);
@@ -139,7 +139,7 @@ if ($isPostRequest) {
 
                 if ($existingContainer) {
                     $containerId = (int) $existingContainer['id'];
-                    $tareWeight  = (int) $existingContainer['tare_weight_grams'];
+                    $tareWeight = (int) $existingContainer['tare_weight_grams'];
                 } else {
                     $codeParam = mb_substr($containerCode, 0, 10);
                     $stmtInsertContainer->bind_param('issi', $companyId, $containerName, $codeParam, $tareWeight);
@@ -211,7 +211,7 @@ $stmtFlavors->execute();
 $resFlavors = $stmtFlavors->get_result();
 while ($row = $resFlavors->fetch_assoc()) {
     $flavors[] = [
-        'id'   => (int) $row['id'],
+        'id' => (int) $row['id'],
         'name' => $row['flavor_name']
     ];
 }
@@ -223,17 +223,17 @@ $stmtContainers->execute();
 $resContainers = $stmtContainers->get_result();
 while ($row = $resContainers->fetch_assoc()) {
     $containers[] = [
-        'id'     => (int) $row['id'],
-        'name'   => $row['container_name'],
-        'code'   => $row['container_code'],
+        'id' => (int) $row['id'],
+        'name' => $row['container_name'],
+        'code' => $row['container_code'],
         'weight' => (int) $row['tare_weight_grams']
     ];
 }
 
 // Set metadata
-$pageTitle         = "Chegada de novo estoque | GeloGest";
-$metaDescription   = "Adicione novas unidades de produtos ao estoque da sua empresa.";
-$today             = date('Y-m-d');
+$pageTitle = "Chegada de novo estoque | GeloGest";
+$metaDescription = "Adicione novas unidades de produtos ao estoque da sua empresa.";
+$today = date('Y-m-d');
 $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
 ?>
 <!DOCTYPE html>
@@ -264,7 +264,7 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>public/styles/css/new-stock.css" />
 
     <style>
-        
+
     </style>
 </head>
 
@@ -279,17 +279,13 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
 
         <div id="feedback-box" class="feedback-msg is-hidden" role="alert"></div>
 
-        <form id="stock-entry-form" autocomplete="off">
+        <form id="stock-entry-form" class="stock-form" autocomplete="off">
             <!-- Searchable Flavour Combobox -->
-            <div class="form-group">
-                <label for="flavour-search">Sabor</label>
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="flavour-search">Sabor</label>
                 <div class="searchable-select" id="flavour-combobox">
-                    <input
-                        type="text"
-                        id="flavour-search"
-                        placeholder="Digite ou selecione um sabor..."
-                        required
-                    />
+                    <input class="stock-form__input searchable-select__input" type="text" id="flavour-search"
+                        placeholder="Digite ou selecione um sabor..." required />
                     <input type="hidden" name="flavor_id" id="flavor-id" />
                     <input type="hidden" name="is_new_flavor" id="is-new-flavor" value="0" />
                     <ul class="searchable-select__dropdown" id="flavour-dropdown"></ul>
@@ -297,15 +293,11 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
             </div>
 
             <!-- Searchable Container Combobox -->
-            <div class="form-group">
-                <label for="container-search">Recipiente / Cuba</label>
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="container-search">Recipiente / Cuba</label>
                 <div class="searchable-select" id="container-combobox">
-                    <input
-                        type="text"
-                        id="container-search"
-                        placeholder="Digite ou selecione um recipiente..."
-                        required
-                    />
+                    <input class="stock-form__input searchable-select__input" type="text" id="container-search"
+                        placeholder="Digite ou selecione um recipiente..." required />
                     <input type="hidden" name="container_id" id="container-id" />
                     <input type="hidden" name="is_new_container" id="is-new-container" value="0" />
                     <ul class="searchable-select__dropdown" id="container-dropdown"></ul>
@@ -313,105 +305,75 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
             </div>
 
             <!-- Container Code (shown & required only when creating a new container) -->
-            <div class="form-group is-hidden" id="new-container-code-group">
-                <label for="container-code">Código do novo recipiente</label>
-                <input
-                    type="text"
-                    name="container-code"
-                    id="container-code"
-                    maxlength="10"
-                    placeholder="Ex: g-r"
-                />
+            <div class="stock-form__group is-hidden" id="new-container-code-group">
+                <label class="stock-form__label" for="container-code">Código do novo recipiente</label>
+                <input class="stock-form__input" type="text" name="container-code" id="container-code" maxlength="10"
+                    placeholder="Ex: g-r" />
             </div>
 
             <!-- Container Weight (Tare) -->
-            <div class="form-group">
-                <label for="container-weight">Peso do recipiente / Tara (g)</label>
-                <input
-                    type="number"
-                    name="container-weight"
-                    id="container-weight"
-                    min="1"
-                    step="1"
-                    placeholder="Selecione um recipiente ou informe o peso"
-                    readonly
-                    required
-                />
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="container-weight">Peso do recipiente / Tara (g)</label>
+                <input class="stock-form__input" type="number" name="container-weight" id="container-weight" min="1"
+                    step="1" placeholder="Selecione um recipiente ou informe o peso" readonly required />
             </div>
 
             <!-- Arrival Date & Calculated Best Before (+30 days) -->
-            <div class="form-group">
-                <label for="arrival-date">Data de chegada</label>
-                <input
-                    type="date"
-                    name="arrival-date"
-                    id="arrival-date"
-                    value="<?= $today ?>"
-                    required
-                />
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="arrival-date">Data de chegada</label>
+                <input class="stock-form__input" type="date" name="arrival-date" id="arrival-date" value="<?= $today ?>"
+                    required />
             </div>
 
-            <div class="form-group">
-                <label for="best-before-date">Validade (30 dias após chegada)</label>
-                <input
-                    type="date"
-                    name="best-before-date"
-                    id="best-before-date"
-                    value="<?= $defaultBestBefore ?>"
-                    readonly
-                />
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="best-before-date">Validade (30 dias após chegada)</label>
+                <input class="stock-form__input" type="date" name="best-before-date" id="best-before-date"
+                    value="<?= $defaultBestBefore ?>" readonly />
             </div>
 
             <!-- Gross Weight & Calculated Net Weight -->
-            <div class="form-group">
-                <label for="gross-weight">Peso bruto (g)</label>
-                <input
-                    type="number"
-                    name="gross-weight"
-                    id="gross-weight"
-                    min="1"
-                    step="1"
-                    placeholder="Peso total com recipiente"
-                    required
-                />
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="gross-weight">Peso bruto (g)</label>
+                <input class="stock-form__input" type="number" name="gross-weight" id="gross-weight" min="1" step="1"
+                    placeholder="Peso total com recipiente" required />
             </div>
 
-            <div class="form-group">
-                <label for="net-weight">Peso líquido calculado (g)</label>
-                <input
-                    type="number"
-                    name="net-weight"
-                    id="net-weight"
-                    placeholder="0"
-                    readonly
-                />
+            <div class="stock-form__group">
+                <label class="stock-form__label" for="net-weight">Peso líquido calculado (g)</label>
+                <input class="stock-form__input" type="number" name="net-weight" id="net-weight" placeholder="0"
+                    readonly />
             </div>
 
-            <button type="submit" id="btn-add-item">Adicionar gelato</button>
-            <button type="button" id="btn-cancel-edit" class="is-hidden">Cancelar edição</button>
+            <div class="stock-form__actions">
+                <button class="stock-form__btn stock-form__btn--submit" type="submit" id="btn-add-item">Adicionar
+                    gelato</button>
+                <button class="stock-form__btn stock-form__btn--cancel is-hidden" type="button"
+                    id="btn-cancel-edit">Cancelar edição</button>
+            </div>
         </form>
 
         <!-- Staging Table -->
         <section id="staging-section" class="staging-section is-hidden">
-            <h3>Itens prontos para salvar (<span id="staging-count">0</span>)</h3>
+            <h3 class="staging-section__title">Itens prontos para salvar (<span class="staging-section__count"
+                    id="staging-count">0</span>)</h3>
             <table class="staging-table" id="staging-table">
-                <thead>
-                    <tr>
-                        <th>Sabor</th>
-                        <th>Recipiente</th>
-                        <th>Tara (g)</th>
-                        <th>Peso Bruto (g)</th>
-                        <th>Peso Líquido (g)</th>
-                        <th>Chegada</th>
-                        <th>Validade</th>
-                        <th>Ações</th>
+                <thead class="staging-table__head">
+                    <tr class="staging-table__row">
+                        <th class="staging-table__th">Sabor</th>
+                        <th class="staging-table__th">Recipiente</th>
+                        <th class="staging-table__th">Tara (g)</th>
+                        <th class="staging-table__th">Peso Bruto (g)</th>
+                        <th class="staging-table__th">Peso Líquido (g)</th>
+                        <th class="staging-table__th">Chegada</th>
+                        <th class="staging-table__th">Validade</th>
+                        <th class="staging-table__th">Ações</th>
                     </tr>
                 </thead>
-                <tbody id="staging-tbody"></tbody>
+                <tbody class="staging-table__body" id="staging-tbody"></tbody>
             </table>
 
             <!-- Send staged data to the database -->
-            <button type="button" id="btn-save-all">Salvar informações</button>
+            <button class="staging-section__save-btn" type="button" id="btn-save-all">Salvar informações</button>
         </section>
     </main>
 
@@ -817,7 +779,7 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
             `).join('');
         }
 
-        window.editStagedItem = function(index) {
+        window.editStagedItem = function (index) {
             const item = stagedItems[index];
             if (!item) return;
 
@@ -855,7 +817,7 @@ $defaultBestBefore = date('Y-m-d', strtotime('+30 days'));
             form.scrollIntoView({ behavior: 'smooth' });
         };
 
-        window.deleteStagedItem = function(index) {
+        window.deleteStagedItem = function (index) {
             if (editingIndex === index) {
                 resetFormFields();
             } else if (editingIndex !== null && index < editingIndex) {
