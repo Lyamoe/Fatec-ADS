@@ -63,7 +63,7 @@ $metaDescription = "GeloGest é a plataforma completa para controle de estoque, 
 
             <div class="options__buttons" aria-label="Ações Rápidas de Estoque">
                 <?php if ($isOwnerOrAdmin): ?>
-                    <a class="options__button options__button--disabled" href="pages/dashboard.php">
+                    <a class="options__button options__button" href="pages/dashboard.php">
                         <span>Dashboard</span>
                         <span class="options__desc">Análise de desempenho da empresa</span>
                     </a>

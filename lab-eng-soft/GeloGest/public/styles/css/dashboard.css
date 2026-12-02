@@ -1,0 +1,649 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+.body {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  background-color: #ecf0ec;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.body > * {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+
+.header {
+  background-color: #1b3814;
+  color: #c1ebb7;
+  display: flex;
+  justify-content: space-between;
+  height: 50px;
+  align-items: center;
+}
+.header__title {
+  font-size: 1.5rem;
+  margin-left: 1rem;
+}
+.header__link {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #c1ebb7;
+}
+.header__link:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  height: 30vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  background: #2a7b9b;
+  background: linear-gradient(90deg, rgb(149, 196, 214) 0%, rgb(150, 228, 182) 50%, rgb(252, 246, 194) 100%);
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+.footer {
+  background-color: #1b3814;
+  color: #c1ebb7;
+  height: min(5vh, 100px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Lilita One", cursive;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+p,
+label,
+legend,
+span,
+a,
+input,
+select {
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-size: 1rem;
+}
+
+button {
+  font-size: 1.2rem;
+  color: #1b3814;
+  border: 1px solid #1b3814;
+  background-color: #c1ebb7;
+  padding: 0.5rem 1.5rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+button:hover {
+  background-color: #1b3814;
+  color: #c1ebb7;
+}
+
+input {
+  padding: 0.5rem;
+  margin-bottom: 0;
+  border: 1px solid #1b3814;
+  border-radius: 4px;
+}
+
+.main {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  margin: 0 auto;
+  color: #333333;
+}
+@media (min-width: 768px) {
+  .main {
+    max-width: 1280px;
+    padding: 2rem;
+  }
+}
+
+.feedback-msg {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+.feedback-msg--error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+.feedback-msg--success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==================== OVERVIEW & METRIC CARDS ==================== */
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 768px) {
+  .dashboard-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.metric-card {
+  min-width: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (min-width: 768px) {
+  .metric-card {
+    padding: 1.5rem;
+  }
+}
+.metric-card--highlight {
+  border-top: 4px solid #1b3814;
+}
+.metric-card--filter {
+  border-top: 4px solid #c1ebb7;
+}
+.metric-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.metric-card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1b3814;
+}
+.metric-card__icon {
+  font-size: 1.25rem;
+  color: #1b3814;
+}
+.metric-card__value {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: #333333;
+}
+@media (min-width: 768px) {
+  .metric-card__value {
+    font-size: 2.35rem;
+  }
+}
+.metric-card__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+/* ==================== FLAVOR FILTER & SUMMARY ==================== */
+.flavor-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.flavor-filter__label {
+  font-size: 0.9rem;
+}
+.flavor-filter__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+@media (min-width: 768px) {
+  .flavor-filter__controls {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+.flavor-filter__select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.flavor-filter__btn {
+  width: 100%;
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #1b3814;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.flavor-filter__btn:hover {
+  opacity: 0.92;
+}
+@media (min-width: 768px) {
+  .flavor-filter__btn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+.flavor-summary {
+  padding-top: 0.5rem;
+  border-top: 1px solid #eeeeee;
+}
+.flavor-summary__value {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+  color: #1b3814;
+}
+.flavor-summary__unit {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #555555;
+}
+.flavor-summary__meta, .flavor-summary__empty {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555555;
+}
+.flavor-summary__name {
+  color: #333333;
+}
+
+/* ==================== RANKINGS GRID (TOP 5 WEEK & MONTH) ==================== */
+.rankings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 768px) {
+  .rankings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.ranking-card {
+  min-width: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+@media (min-width: 768px) {
+  .ranking-card {
+    padding: 1.5rem;
+  }
+}
+.ranking-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.ranking-card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1b3814;
+}
+.ranking-card__badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.ranking-card__badge--week {
+  background-color: #c1ebb7;
+  color: #1b3814;
+}
+.ranking-card__badge--month {
+  background-color: #e6f0e4;
+  color: #1b3814;
+}
+.ranking-card__table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== FORECAST SECTION & SHARED TABLE STYLES ==================== */
+.forecast-section {
+  min-width: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+@media (min-width: 768px) {
+  .forecast-section {
+    padding: 1.5rem;
+  }
+}
+.forecast-section__header {
+  margin-bottom: 1rem;
+}
+.forecast-section__title {
+  margin: 0 0 0.3rem;
+  font-size: 1.5rem;
+  color: #1b3814;
+}
+.forecast-section__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555555;
+}
+.forecast-section__table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.staging-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.staging-table__th, .staging-table__td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #dddddd;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+.staging-table__th {
+  background-color: #f4f7f4;
+  color: #1b3814;
+}
+
+.ranking-table {
+  min-width: 320px;
+}
+.ranking-table__td--rank {
+  width: 2.5rem;
+}
+.ranking-table__row--empty .ranking-table__td {
+  text-align: center;
+  color: #666666;
+  white-space: normal;
+}
+
+.forecast-table {
+  min-width: 680px;
+}
+.forecast-table__row--critical {
+  background-color: #fff5f5;
+}
+.forecast-table__row--warning {
+  background-color: #fffbeb;
+}
+.forecast-table__row--healthy {
+  background-color: #ffffff;
+}
+.forecast-table__row--neutral {
+  background-color: #fafafa;
+}
+.forecast-table__row--empty .forecast-table__row__td {
+  text-align: center;
+  color: #666666;
+  white-space: normal;
+}
+
+.forecast-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+.forecast-badge--days {
+  background-color: #c1ebb7;
+  color: #1b3814;
+}
+.forecast-badge--unknown {
+  background-color: #e5e7eb;
+  color: #374151;
+}

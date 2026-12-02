@@ -1,0 +1,386 @@
+@use "Variables" as v;
+@use "Common";
+
+.main {
+	width: 100%;
+	max-width: 100%;
+	padding: 1rem;
+	margin: 0 auto;
+	color: v.$text-color;
+
+	@media (min-width: v.$tablet-width) {
+		max-width: 1280px;
+		padding: 2rem;
+	}
+}
+
+.feedback-msg {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border-radius: 6px;
+	
+
+	&--error {
+		background-color: v.$color-error-bg;
+		color: v.$color-error-text;
+		border: 1px solid v.$color-error-border;
+	}
+
+	&--success {
+		background-color: v.$color-success-bg;
+		color: v.$color-success-text;
+		border: 1px solid v.$color-success-border;
+	}
+}
+
+.is-hidden {
+	display: none !important;
+}
+
+/* ==================== OVERVIEW & METRIC CARDS ==================== */
+
+.dashboard-overview {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+
+	@media (min-width: v.$tablet-width) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+}
+
+.metric-card {
+	min-width: 0;
+	background-color: v.$bg-color-card;
+	border-radius: 8px;
+	padding: 1.25rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+
+	@media (min-width: v.$tablet-width) {
+		padding: 1.5rem;
+	}
+
+	&--highlight {
+		border-top: 4px solid v.$primary-color-dark;
+	}
+
+	&--filter {
+		border-top: 4px solid v.$primary-color-light;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.5rem;
+		color: v.$primary-color-dark;
+	}
+
+	&__icon {
+		font-size: 1.25rem;
+		color: v.$primary-color-dark;
+	}
+
+	&__value {
+		margin: 0;
+		font-size: 2rem;
+		
+		line-height: 1.15;
+		color: v.$text-color;
+
+		@media (min-width: v.$tablet-width) {
+			font-size: 2.35rem;
+		}
+	}
+
+	&__meta {
+		margin: 0;
+		font-size: 0.9rem;
+		color: #555555;
+	}
+}
+
+/* ==================== FLAVOR FILTER & SUMMARY ==================== */
+
+.flavor-filter {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+
+	&__label {
+		font-size: 0.9rem;
+	}
+
+	&__controls {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+
+		@media (min-width: v.$tablet-width) {
+			flex-direction: row;
+			align-items: stretch;
+		}
+	}
+
+	&__select {
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid #cccccc;
+		border-radius: 6px;
+		background-color: #ffffff;
+		color: v.$text-color;
+		font-family: inherit;
+		font-size: 1rem;
+	}
+
+	&__btn {
+		width: 100%;
+		padding: 0.65rem 1.1rem;
+		border: none;
+		border-radius: 6px;
+		background-color: v.$primary-color-dark;
+		color: #ffffff;
+		font-family: inherit;
+		font-size: 0.95rem;
+		
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.92;
+		}
+
+		@media (min-width: v.$tablet-width) {
+			width: auto;
+			white-space: nowrap;
+		}
+	}
+}
+
+.flavor-summary {
+	padding-top: 0.5rem;
+	border-top: 1px solid #eeeeee;
+
+	&__value {
+		margin: 0 0 0.35rem;
+		font-size: 1.6rem;
+		
+		color: v.$primary-color-dark;
+	}
+
+	&__unit {
+		font-size: 1rem;
+		font-weight: 400;
+		color: #555555;
+	}
+
+	&__meta,
+	&__empty {
+		margin: 0;
+		font-size: 0.9rem;
+		color: #555555;
+	}
+
+	&__name {
+		color: v.$text-color;
+	}
+}
+
+/* ==================== RANKINGS GRID (TOP 5 WEEK & MONTH) ==================== */
+
+.rankings-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+
+	@media (min-width: v.$tablet-width) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+}
+
+.ranking-card {
+	min-width: 0;
+	background-color: v.$bg-color-card;
+	border-radius: 8px;
+	padding: 1.25rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+	@media (min-width: v.$tablet-width) {
+		padding: 1.5rem;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.5rem;
+		
+		color: v.$primary-color-dark;
+	}
+
+	&__badge {
+		display: inline-block;
+		padding: 0.25rem 0.6rem;
+		border-radius: 999px;
+		font-size: 0.8rem;
+		
+
+		&--week {
+			background-color: v.$primary-color-light;
+			color: v.$primary-color-dark;
+		}
+
+		&--month {
+			background-color: #e6f0e4;
+			color: v.$primary-color-dark;
+		}
+	}
+
+	&__table-wrapper {
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+}
+
+/* ==================== FORECAST SECTION & SHARED TABLE STYLES ==================== */
+
+.forecast-section {
+	min-width: 0;
+	background-color: v.$bg-color-card;
+	border-radius: 8px;
+	padding: 1.25rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+	@media (min-width: v.$tablet-width) {
+		padding: 1.5rem;
+	}
+
+	&__header {
+		margin-bottom: 1rem;
+	}
+
+	&__title {
+		margin: 0 0 0.3rem;
+		font-size: 1.5rem;
+		
+		color: v.$primary-color-dark;
+	}
+
+	&__desc {
+		margin: 0;
+		font-size: 0.9rem;
+		color: #555555;
+	}
+
+	&__table-wrapper {
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+}
+
+.staging-table {
+	width: 100%;
+	border-collapse: collapse;
+
+	&__th,
+	&__td {
+		padding: 0.65rem 0.75rem;
+		border: 1px solid #dddddd;
+		text-align: left;
+		white-space: nowrap;
+		font-size: 0.92rem;
+	}
+
+	&__th {
+		background-color: #f4f7f4;
+		color: v.$primary-color-dark;
+		
+	}
+}
+
+.ranking-table {
+	min-width: 320px;
+
+	&__td--rank {
+		
+		width: 2.5rem;
+	}
+
+	&__row--empty &__td {
+		text-align: center;
+		color: #666666;
+		white-space: normal;
+	}
+}
+
+.forecast-table {
+	min-width: 680px;
+
+	&__row {
+		&--critical {
+			background-color: #fff5f5;
+		}
+
+		&--warning {
+			background-color: #fffbeb;
+		}
+
+		&--healthy {
+			background-color: #ffffff;
+		}
+
+		&--neutral {
+			background-color: #fafafa;
+		}
+
+		&--empty &__td {
+			text-align: center;
+			color: #666666;
+			white-space: normal;
+		}
+	}
+}
+
+.forecast-badge {
+	display: inline-block;
+	padding: 0.2rem 0.55rem;
+	border-radius: 4px;
+	font-size: 0.82rem;
+	
+
+	&--days {
+		background-color: v.$primary-color-light;
+		color: v.$primary-color-dark;
+	}
+
+	&--unknown {
+		background-color: #e5e7eb;
+		color: #374151;
+	}
+}
