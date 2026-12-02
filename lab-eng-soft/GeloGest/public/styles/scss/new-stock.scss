@@ -1,15 +1,32 @@
 @use "Common";
 @use "Variables" as v;
 
-.stock-form {
-	width: 50%;
-	margin: 2vh auto;
-	background-color: #fff;
-	border-radius: 8px;
+.main {
 	padding: 2rem;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-msg {
+	margin: 1rem 0;
+	padding: 10px 14px;
+	border-radius: 6px;
+	font-weight: 700;
+
+	&--error {
+		background: v.$color-error-bg;
+		color: v.$color-error-text;
+	}
+
+	&--success {
+		background: v.$color-success-bg;
+		color: v.$color-success-text;
+	}
+}
+
+.stock-form {
+	width: 100%;
+	margin: 2vh auto;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 1fr;
 
 	&__label {
 		display: block;
@@ -17,7 +34,8 @@
 	}
 
 	&__input {
-		width: 90%;
+		width: 100%;
+		box-sizing: border-box;
 		padding: 0.5rem;
 		border: 1px solid #ccc;
 		border-radius: 4px;
@@ -30,8 +48,7 @@
 	}
 
 	&__btn {
-		width: 90%;
-		height: 45%;
+		width: 100%;
 		text-align: center;
 		margin-top: 1rem;
 	}
@@ -95,16 +112,26 @@ input[readonly] {
 	margin-top: 2rem;
 }
 
+.staging-table-wrapper {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin-bottom: 1rem;
+}
+
 .staging-table {
 	width: 100%;
+	min-width: v.$phone-width;
 	border-collapse: collapse;
-	margin-bottom: 1rem;
+	margin-bottom: 0;
 
 	& th,
 	& td {
 		padding: 10px 12px;
 		border: 1px solid #ddd;
 		text-align: left;
+		white-space: nowrap; // Keeps headers, dates, and buttons on one line
 	}
 
 	& .badge-new {
@@ -118,29 +145,21 @@ input[readonly] {
 	}
 }
 
-.feedback-msg {
-	margin: 1rem 0;
-	padding: 10px 14px;
-	border-radius: 6px;
-	font-weight: 700;
-
-	&--error {
-		background: v.$color-error-bg;
-		color: v.$color-error-text;
-	}
-
-	&--success {
-		background: v.$color-success-bg;
-		color: v.$color-success-text;
-	}
-}
-
 @media (min-width: v.$tablet-width) {
-	.stock-entry-form {
+	.stock-form {
 		width: 50%;
+		grid-template-columns: 1fr 1fr;
 		background-color: #fff;
 		border-radius: 8px;
 		padding: 2rem;
 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+		&__btn {
+			width: 90%;
+			height: 45%;
+		}
+		&__input {
+			width: 90%;
+		}
 	}
 }

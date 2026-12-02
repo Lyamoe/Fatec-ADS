@@ -312,22 +312,38 @@ input {
   border-radius: 4px;
 }
 
-.stock-form {
-  width: 50%;
-  margin: 2vh auto;
-  background-color: #fff;
-  border-radius: 8px;
+.main {
   padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-msg {
+  margin: 1rem 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.feedback-msg--error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.feedback-msg--success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.stock-form {
+  width: 100%;
+  margin: 2vh auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
 }
 .stock-form__label {
   display: block;
   margin: 1rem 0 0.5rem 0;
 }
 .stock-form__input {
-  width: 90%;
+  width: 100%;
+  box-sizing: border-box;
   padding: 0.5rem;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -338,8 +354,7 @@ input {
   justify-content: center;
 }
 .stock-form__btn {
-  width: 90%;
-  height: 45%;
+  width: 100%;
   text-align: center;
   margin-top: 1rem;
 }
@@ -396,15 +411,25 @@ input[readonly] {
   margin-top: 2rem;
 }
 
+.staging-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
 .staging-table {
   width: 100%;
+  min-width: 600px;
   border-collapse: collapse;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 .staging-table th, .staging-table td {
   padding: 10px 12px;
   border: 1px solid #ddd;
   text-align: left;
+  white-space: nowrap;
 }
 .staging-table .badge-new {
   display: inline-block;
@@ -416,27 +441,20 @@ input[readonly] {
   margin-left: 4px;
 }
 
-.feedback-msg {
-  margin: 1rem 0;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-weight: 700;
-}
-.feedback-msg--error {
-  background: #fee2e2;
-  color: #991b1b;
-}
-.feedback-msg--success {
-  background: #d1fae5;
-  color: #065f46;
-}
-
 @media (min-width: 768px) {
-  .stock-entry-form {
+  .stock-form {
     width: 50%;
+    grid-template-columns: 1fr 1fr;
     background-color: #fff;
     border-radius: 8px;
     padding: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  .stock-form__btn {
+    width: 90%;
+    height: 45%;
+  }
+  .stock-form__input {
+    width: 90%;
   }
 }
